@@ -5,6 +5,7 @@
   "private": true,
   "description": "Voice control for your Mac",
   "author": "Tubeguruji",
+  "license": "MIT",
   "main": "dist/main.cjs",
   "scripts": {
     "build": "sh scripts/build-native.sh && node scripts/build.mjs",

@@ -1,6 +1,6 @@
 # Hark
 
-Voice control for the Mac. Press Option+Space and say what you want. Claude plans it, and Hark opens apps, clicks and types for you. Ask a question and it answers aloud.
+Open source voice control for the Mac, under the [MIT licence](LICENSE). Press Option+Space and say what you want. Claude plans it, and Hark opens apps, clicks and types for you. Ask a question and it answers aloud.
 
 | Listening | Working through a plan | Answering |
 |---|---|---|
@@ -37,5 +37,9 @@ Open the `.dmg` in `desktop/release/` and drag Hark to Applications. Then follow
 - `screenshots/`: pictures of the app with sample data.
 
 Hark controls your Mac, so watch what it does. It can make mistakes.
+
+## Licence
+
+Hark is open source under the [MIT licence](LICENSE). You can use it, change it and share it.
 
 Inspired by Skydive. Not affiliated with OpenAI.

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hark: free voice control for your Mac</title>
-  <meta name="description" content="Talk to your Mac and it does the work. Hark is free, and inspired by Skydive.">
+  <meta name="description" content="Talk to your Mac and it does the work. Hark is free, open source, and inspired by Skydive.">
   <meta property="og:title" content="Hark: free voice control for your Mac">
-  <meta property="og:description" content="Talk to your Mac. It does the rest. Free.">
+  <meta property="og:description" content="Talk to your Mac. It does the rest. Free and open source.">
   <meta property="og:image" content="/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fbf8f3">
@@ -16,28 +16,36 @@
 <body>
   <header class="nav">
     <a class="brand" href="#"><span class="dot"></span>Hark</a>
-    <a class="btn small" href="#download">Download</a>
+    <nav>
+      <a class="link" href="https://github.com/rrs301/hark"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      <a class="btn small" href="#try">Download</a>
+    </nav>
   </header>
 
   <main>
     <section class="hero">
-      <span class="pill">Free · inspired by Skydive</span>
+      <span class="pill">Open source · inspired by Skydive</span>
       <h1>Talk to your Mac.<br><span class="warm">It does the rest.</span></h1>
       <p class="lead">Press <kbd>⌥</kbd> <kbd>Space</kbd> and say what you want.</p>
-      <a class="btn" href="https://github.com/rrs301/hark/releases/latest/download/Hark.dmg">Download for Mac</a>
+      <div class="cta">
+        <a class="btn" href="https://github.com/rrs301/hark/releases/latest/download/Hark.dmg">Download for Mac</a>
+        <a class="btn ghost" href="https://github.com/rrs301/hark"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+      </div>
 
       <div class="stage" aria-hidden="true">
+        <div class="menubar"><span class="dot"></span><b>Hark</b><span class="time">9:41</span></div>
         <div class="card-bubble">
-          <p>“Email Anna I'll see her Saturday at one.”</p>
-          <ul>
+          <p id="said">“Email Anna I'll see her Saturday at one.”</p>
+          <ul id="steps">
             <li class="done">Open Mail</li>
             <li class="done">New message to Anna</li>
             <li class="now">Write the message</li>
           </ul>
         </div>
         <div class="orb-wrap">
-          <span class="ring"></span><span class="ring r2"></span>
-          <span class="orb"></span>
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="core"><span class="ring"></span><span class="ring r2"></span><span class="orb"></span></span>
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
       </div>
     </section>
@@ -49,24 +57,38 @@
       <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Asks first</h3><p>Before send or delete.</p></div>
     </section>
 
-    <section id="download" class="final">
-      <span class="orb small"></span>
-      <h2>Free to download.</h2>
-      <p>Apple silicon · macOS 26+ · your own Anthropic API key</p>
-      <a class="btn" id="dl" href="https://github.com/rrs301/hark/releases/latest/download/Hark.dmg">Download Hark</a>
-      <div class="first">
-        <h3>Opening it the first time</h3>
-        <p>Apple has not checked this early version, so your Mac blocks it once.</p>
-        <ol>
-          <li>Drag Hark to Applications and open it. Close the warning.</li>
-          <li>Open System Settings, then Privacy &amp; Security.</li>
-          <li>Scroll down, click Open Anyway, then Open.</li>
+    <section id="try" class="try">
+      <h2>Try it on your Mac.</h2>
+      <p class="sub">Apple silicon · macOS 26+ · your own Anthropic API key</p>
+      <div class="try-grid">
+        <ol class="steps">
+          <li><div><h3>Download it</h3><p>Open the file and drag Hark to Applications.</p>
+            <a class="btn small" href="https://github.com/rrs301/hark/releases/latest/download/Hark.dmg">Download Hark</a></div></li>
+          <li><div><h3>Allow it once</h3><p>Apple has not checked this early version, so your Mac blocks it the first time. Open System Settings, then Privacy &amp; Security, and click Open Anyway.</p></div></li>
+          <li><div><h3>Start talking</h3><p>Finish the Setup page, then press <kbd>⌥</kbd> <kbd>Space</kbd>.</p></div></li>
         </ol>
-        <p><a href="https://github.com/rrs301/hark">See the code on GitHub</a></p>
+        <img class="shot" src="/settings.png" width="1200" height="1005" alt="Hark Settings, with the Mac permissions and services on the Setup page" loading="lazy">
       </div>
+      <p class="say">Say this first</p>
+      <ul class="chips">
+        <li>“Open Notes and start a new note”</li>
+        <li>“Any meetings in the next two days?”</li>
+        <li>“Turn the volume to 40”</li>
+        <li>“What is on my screen?”</li>
+      </ul>
+    </section>
+
+    <section id="open-source" class="open">
+      <span class="glow"></span>
+      <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      <h2>Open source.</h2>
+      <p>MIT licensed. Read it, change it, make it yours.</p>
+      <div class="clone"><code>git clone https://github.com/rrs301/hark.git</code><button type="button" id="copy">Copy</button></div>
+      <a class="btn light" href="https://github.com/rrs301/hark">See the code on GitHub</a>
     </section>
   </main>
 
-  <footer class="foot">Inspired by Skydive. Not affiliated with OpenAI or Skydive.</footer>
+  <footer class="foot"><a href="https://github.com/rrs301/hark">GitHub</a> · <a href="https://github.com/rrs301/hark/blob/main/LICENSE">MIT licence</a><br>Inspired by Skydive. Not affiliated with OpenAI or Skydive.</footer>
+  <script src="/script.js"></script>
 </body>
 </html>

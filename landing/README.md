@@ -1,6 +1,6 @@
 # Hark landing page
 
-A static site with no build step: `index.html`, `styles.css`, `script.js`, `favicon.svg` and `og.png`.
+A static site with no build step: `index.html`, `styles.css`, `script.js`, `favicon.svg`, `settings.png` and `og.png`.
 
 ## Preview locally
 
