@@ -17,5 +17,5 @@ Or from this folder: `npx vercel` (then `npx vercel --prod`).
 
 ## Before going live
 
-- Point the download buttons at your hosted `.dmg` (search `id="dl"` and `#download` in `index.html`).
+- The download buttons always fetch `Hark.dmg` from the newest GitHub release, so give every release a file with that name.
 - `og.png` is the social preview image. Retake it after big hero changes.

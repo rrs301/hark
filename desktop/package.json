@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node scripts/build.mjs --test && node --test dist/test/*.test.mjs",
     "start": "npm run build && electron .",
-    "dist": "npm run build && electron-builder --mac --arm64"
+    "dist": "npm run build && electron-builder --mac --arm64",
+    "dist:public": "npm run build && electron-builder --mac --arm64 -c.mac.identity=- -c.directories.output=release/public"
   },
   "build": {
     "appId": "com.harkdesktop.app",

@@ -6,9 +6,21 @@ Voice control for the Mac. Press Option+Space and say what you want. Claude plan
 |---|---|---|
 | ![Live speech to text in the bubble](screenshots/hark-bubble-listening.png) | ![A plan with its steps ticked off](screenshots/hark-bubble-plan.png) | ![A spoken answer shown as text](screenshots/hark-bubble-answer.png) |
 
-## Run it
+## Download
 
-You need a Mac with Apple silicon, macOS 26 or later, Xcode, Node.js, and an Anthropic API key. Gemini and Cartesia keys are optional.
+[Download Hark for Mac](https://github.com/rrs301/hark/releases/latest/download/Hark.dmg). You need a Mac with Apple silicon, macOS 26 or later, and an Anthropic API key.
+
+Apple has not checked this early version, so your Mac blocks it the first time:
+
+1. Drag Hark to Applications and open it. Close the warning.
+2. Open System Settings, then Privacy & Security.
+3. Scroll down, click Open Anyway, then Open.
+
+Then follow the Setup page in Hark Settings.
+
+## Build it yourself
+
+You also need Xcode and Node.js. Gemini and Cartesia keys are optional.
 
 ```sh
 cd desktop

@@ -11,6 +11,8 @@ Ask a question, such as "any meetings in the next two days?", and Hark answers a
 3. In Hark Settings, allow Microphone, Accessibility and Screen Recording, then reopen Hark.
 4. Sign in to Claude with `ant auth login`, or save an Anthropic API key in Settings. Claude Sonnet 5.5 is the default model. Gemini and Cartesia keys are optional.
 
+`npm run dist:public` builds the installer for a GitHub release, without your Apple signing name in it. Upload it as `Hark.dmg`.
+
 `npm start` runs it without packaging. `npm test` runs the tests. `node test/continuous.mjs file.aiff` tries the speech recogniser on a recording.
 
 ## How it stays fast
