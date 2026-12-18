@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hark</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<link rel="stylesheet" href="bubble.css"></head>
+<body data-mode="idle">
+<main>
+  <section id="card" class="solid" hidden aria-live="polite">
+    <p id="words"><span id="final"></span><span id="live"></span></p>
+    <p id="extra" hidden></p>
+    <ol id="plan" hidden></ol>
+    <p id="action" hidden></p>
+    <div id="ask" hidden>
+      <strong id="question"></strong><pre id="detail"></pre>
+      <div class="row"><button id="no">Don’t allow</button><button id="always" hidden></button><button id="yes" class="primary">Allow</button></div>
+    </div>
+    <p id="say" hidden></p>
+    <footer><span id="timing"></span><button id="close" aria-label="Hide">Hide</button></footer>
+  </section>
+  <form id="typing" class="solid" hidden><input id="text" placeholder="Type an instruction" autocomplete="off" aria-label="Instruction"></form>
+  <div id="dock">
+    <button id="keys" class="side solid" aria-label="Type instead" title="Type instead">⌨</button>
+    <button id="orb" class="solid" aria-label="Talk to Hark"><canvas id="blob" width="288" height="288"></canvas></button>
+    <button id="gear" class="side solid" aria-label="Settings" title="Settings">⚙</button>
+  </div>
+  <p id="hint">Click or press ⌥ Space</p>
+</main>
+<script src="bubble.js"></script></body></html>

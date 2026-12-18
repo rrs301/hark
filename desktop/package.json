@@ -1,0 +1,68 @@
+{
+  "name": "hark",
+  "productName": "Hark",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Voice control for your Mac",
+  "author": "Tubeguruji",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "sh scripts/build-native.sh && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/build.mjs --test && node --test dist/test/*.test.mjs",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --mac --arm64"
+  },
+  "build": {
+    "appId": "com.harkdesktop.app",
+    "productName": "Hark",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/main.cjs",
+      "dist/preload.cjs",
+      "ui/**"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/hark-helper",
+        "to": "hark-helper"
+      }
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "minimumSystemVersion": "26.0",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.plist",
+      "entitlementsInherit": "build/entitlements.plist",
+      "binaries": [
+        "Contents/Resources/hark-helper"
+      ],
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSMicrophoneUsageDescription": "Hark listens to your spoken instructions while the bubble is active.",
+        "NSSpeechRecognitionUsageDescription": "Hark turns your speech into text on this Mac.",
+        "NSAppleEventsUsageDescription": "Hark controls this app to do what you ask. macOS asks once for each app.",
+        "NSCalendarsFullAccessUsageDescription": "Hark reads your events when you ask about your calendar."
+      }
+    },
+    "dmg": {
+      "title": "Hark"
+    }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@google/genai": "^3.11.1",
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hark Settings</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<link rel="stylesheet" href="settings.css"></head><body>
+<svg width="0" height="0" aria-hidden="true"><defs>
+  <symbol id="i-setup" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="m7 10.2 2.1 2.1L13.2 8"/></symbol>
+  <symbol id="i-claude" viewBox="0 0 20 20"><path d="M10 3v14M3.9 6.5l12.2 7M16.1 6.5l-12.2 7"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 20 20"><path d="M3.5 8v4h2.8L10 15.2V4.8L6.3 8zM13 7.6a3.4 3.4 0 0 1 0 4.8M15.2 5.4a6.5 6.5 0 0 1 0 9.2"/></symbol>
+  <symbol id="i-listening" viewBox="0 0 20 20"><rect x="7.3" y="2.8" width="5.4" height="9.4" rx="2.7"/><path d="M4.6 10a5.4 5.4 0 0 0 10.8 0M10 15.4v2"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 20 20"><path d="M2.4 10S5.2 4.9 10 4.9 17.6 10 17.6 10 14.8 15.1 10 15.1 2.4 10 2.4 10z"/><circle cx="10" cy="10" r="2.4"/></symbol>
+  <symbol id="i-approvals" viewBox="0 0 20 20"><path d="M10 2.8 4 5v4.6c0 3.7 2.5 6.4 6 7.6 3.5-1.2 6-3.9 6-7.6V5z"/></symbol>
+  <symbol id="i-privacy" viewBox="0 0 20 20"><rect x="4.4" y="8.8" width="11.2" height="8" rx="2"/><path d="M6.9 8.8V6.4a3.1 3.1 0 0 1 6.2 0v2.4"/></symbol>
+  <symbol id="i-access" viewBox="0 0 20 20"><path d="m5 3.5 10.2 6-4.5 1.2-2.3 4.1z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 20 20"><rect x="3.4" y="4.4" width="13.2" height="12" rx="2"/><path d="M3.4 8.2h13.2M7 2.8v3M13 2.8v3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M7 4.8v10.4l8-5.2z"/></symbol>
+</defs></svg>
+<nav aria-label="Settings">
+  <div class="brand"><span class="orb"></span><div><b>Hark</b><small id="version"></small></div></div>
+  <button data-page="setup"><svg><use href="#i-setup"/></svg>Setup<i></i></button>
+  <button data-page="claude"><svg><use href="#i-claude"/></svg>Claude<i></i></button>
+  <button data-page="voice"><svg><use href="#i-voice"/></svg>Voice<i></i></button>
+  <button data-page="listening"><svg><use href="#i-listening"/></svg>Listening<i></i></button>
+  <button data-page="screen"><svg><use href="#i-screen"/></svg>Screen reading<i></i></button>
+  <button data-page="approvals"><svg><use href="#i-approvals"/></svg>Approvals<i></i></button>
+  <button data-page="privacy"><svg><use href="#i-privacy"/></svg>Privacy<i></i></button>
+</nav>
+<main tabindex="-1">
+<section id="setup"><h1>Setup</h1><p class="lead" id="ready" role="status"></p>
+  <h2>Mac permissions</h2>
+  <div class="box">
+    <div class="row"><svg class="tile"><use href="#i-listening"/></svg><div><b>Microphone</b><small>Hears your instructions. Speech becomes text on this Mac.</small></div><span data-perm="microphone"></span></div>
+    <div class="row"><svg class="tile"><use href="#i-access"/></svg><div><b>Accessibility</b><small>Clicks, types and reads buttons in other apps.</small></div><span data-perm="accessibility"></span></div>
+    <div class="row"><svg class="tile"><use href="#i-screen"/></svg><div><b>Screen Recording</b><small>Sees the screen when button names are not enough. Reopen Hark after you allow it.</small></div><span data-perm="screen"></span></div>
+    <div class="row"><svg class="tile"><use href="#i-calendar"/></svg><div><b>Calendar <em>Optional</em></b><small>Answers questions about your meetings. Hark only reads it.</small></div><span data-perm="calendar"></span></div>
+  </div>
+  <h2>Services</h2>
+  <div class="box" id="services"></div>
+</section>
+<section id="claude" hidden><h1>Claude</h1><p class="lead">Claude understands what you say and decides what to do.</p>
+  <div class="box" data-service="anthropic"></div>
+  <h2>Model</h2>
+  <div class="box" data-radio="brain" role="radiogroup" aria-label="Model"></div>
+  <div class="box" id="fastrow"><label class="row"><div><b>Fast mode</b><small>Quicker replies at twice the token price. Opus only.</small></div><input type="checkbox" class="switch" data-set="fast"></label></div>
+</section>
+<section id="voice" hidden><h1>Voice</h1><p class="lead">Hark answers your questions aloud.</p>
+  <div class="box"><label class="row"><div><b>Speak</b></div><select data-set="speak"></select></label></div>
+  <h2>Voice</h2>
+  <div class="box" data-radio="voice" role="radiogroup" aria-label="Voice"></div>
+  <h2>Natural voices</h2>
+  <div class="box" data-service="cartesia"></div>
+  <div class="box"><div class="row" id="geminivoice"></div></div>
+</section>
+<section id="listening" hidden><h1>Listening</h1><p class="lead">Turn the microphone on once. Hark acts each time you pause.</p>
+  <div class="box">
+    <div class="row"><div><b>Turn the microphone on or off</b></div><span class="keys"><kbd>⌥ Option</kbd><kbd>Space</kbd></span></div>
+    <div class="row"><div><b>Stop a task or an answer</b><small>You can also say “stop”.</small></div><span class="keys"><kbd>Esc</kbd></span></div>
+  </div>
+  <div class="box">
+    <label class="row"><div><b>Language</b><small>The language you speak to Hark.</small></div><select data-set="locale"></select></label>
+    <label class="row tall"><div><b>Pause before acting</b><small>Choose a longer pause if Hark cuts you off.</small></div><output id="pause"></output>
+      <input type="range" data-set="silenceMs" min="400" max="2000" step="100"></label>
+  </div>
+</section>
+<section id="screen" hidden><h1>Screen reading</h1><p class="lead">Gemini finds things that have no readable name, such as pictures and icons.</p>
+  <div class="box" data-service="gemini"></div>
+  <h2>Model</h2>
+  <div class="box" data-radio="vision" role="radiogroup" aria-label="Screen reading model"></div>
+</section>
+<section id="approvals" hidden><h1>Approvals</h1><p class="lead">Choose when Hark stops to ask you.</p>
+  <div class="box">
+    <label class="row"><div><b>Always ask before sending or deleting</b><small>When off, Hark asks only if you did not say it yourself.</small></div><input type="checkbox" class="switch" data-set="askAlways"></label>
+    <div class="row"><div><b>Buying, account changes and commands</b></div><span class="state">Always asks</span></div>
+  </div>
+  <h2>Allowed without asking</h2>
+  <div class="box" id="allowed"></div>
+</section>
+<section id="privacy" hidden><h1>Privacy</h1><p class="lead">What leaves this Mac, and where it goes.</p>
+  <div class="box facts">
+    <div class="row"><div><b>Your voice</b><small>Turned into text on this Mac. The sound is never uploaded.</small></div><span>This Mac</span></div>
+    <div class="row"><div><b>Your words</b><small>Everything heard while the microphone is on, as text.</small></div><span>Anthropic</span></div>
+    <div class="row"><div><b>Front window</b><small>Names of its buttons and fields, at each step of a task.</small></div><span>Anthropic</span></div>
+    <div class="row"><div><b>Screenshots</b><small>When Hark needs to look. Apps that hide their button names, such as CapCut, also send one to Anthropic at each step.</small></div><span id="eyes"></span></div>
+    <div class="row"><div><b>Calendar events</b><small>Only when you ask about them.</small></div><span>Anthropic</span></div>
+    <div class="row"><div><b>Spoken answers</b><small>The text that Hark reads aloud.</small></div><span id="mouth"></span></div>
+  </div>
+  <div class="box facts"><div class="row"><div><b>API keys</b><small>Encrypted with the Mac Keychain.</small></div><span>This Mac</span></div>
+    <div class="row"><div><b>Activity log</b><small>Action names and errors, without what you said or typed.</small></div><button id="log">Show in Finder</button></div></div>
+</section>
+</main><script src="settings.js"></script></body></html>
